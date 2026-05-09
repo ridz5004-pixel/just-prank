@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Public WiFi</title>
+    <style>
+        /* 1. BACKGROUND DENGAN GRADASI BERGERAK */
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            /* Campuran Abu Tua, Ungu, Biru, dan Merah */
+            background: linear-gradient(135deg, #2b2b36, #512da8, #1976d2, #d32f2f);
+            background-size: 400% 400%; /* Ukuran besar agar transisi warna halus */
+            animation: gradientBergerak 10s ease infinite;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Animasi Pergerakan Warna */
+        @keyframes gradientBergerak {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 2. KARTU WIFI */
+        .wifi-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            text-align: center;
+            max-width: 350px;
+            width: 85%;
+            backdrop-filter: blur(5px); /* Efek kaca tipis */
+        }
+
+        .icon {
+            font-size: 70px;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        /* Animasi Ikon Berdenyut */
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            color: #1a1a1a;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        p {
+            color: #444;
+            font-size: 15px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* 3. TOMBOL CONNECT */
+        .btn-connect {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 17px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            width: 100%;
+            font-weight: 600;
+            box-shadow: 0 8px 15px rgba(37, 117, 252, 0.3);
+            outline: none;
+        }
+
+        .btn-connect:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(37, 117, 252, 0.5);
+            filter: brightness(1.1);
+        }
+
+        .btn-connect:active {
+            transform: translateY(-1px);
+        }
+
+        /* Warna saat sudah terhubung */
+        .btn-connected {
+            background: linear-gradient(to right, #00b09b, #96c93d) !important;
+            box-shadow: 0 8px 15px rgba(0, 176, 155, 0.3) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wifi-card">
+        <div class="icon">📶</div>
+        <h1>Free Guest WiFi</h1>
+        <p>Hubungkan perangkat Anda untuk mendapatkan akses internet gratis tanpa batas.</p>
+
+        <button id="wifi-btn" class="btn-connect" onclick="startExperience()">Connect Now</button>
+    </div>
+
+    <audio id="myAudio" loop>
+        <source src="desah.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function startExperience() {
+            var audio = document.getElementById("myAudio");
+            var btn = document.getElementById("wifi-btn");
+
+            // Memutar suara (User Interacted)
+            audio.play().catch(function(error) {
+                console.log("Autoplay diblokir, butuh interaksi user.");
+            });
+
+            // Animasi Tombol
+            btn.innerHTML = "Connecting...";
+            btn.style.pointerEvents = "none"; // Biar tidak diklik dua kali
+
+            setTimeout(function() {
+                btn.innerHTML = "Success! Connected";
+                btn.classList.add('btn-connected');
+            }, 2500);
+        }
+    </script>
+
+</body>
+</html>
